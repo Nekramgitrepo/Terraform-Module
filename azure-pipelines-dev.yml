@@ -9,7 +9,7 @@ trigger:
       - environment/qa/**
       - environment/prod/**
 
-pool: agentpool12
+pool: Testagentpool
 
 parameters:
 
@@ -20,11 +20,6 @@ parameters:
 
 - name: runTflint
   displayName: Run TFLint?
-  type: boolean
-  default: true
-
-- name: runInfracost
-  displayName: Run Infracost?
   type: boolean
   default: true
 
@@ -95,29 +90,6 @@ stages:
           cd "$(Build.SourcesDirectory)/environment/dev"
           tflint --recursive --force
 
-
-# =========================================================
-# INFRACOST
-# =========================================================
-
-- stage: Infracost
-  displayName: Infracost
-  dependsOn: []
-  condition: and(succeeded(), ${{ parameters.runInfracost }})
-
-  jobs:
-  - job: Infracost
-    displayName: Run Infracost
-
-    steps:
-    - task: InfracostSetup@2
-      displayName: Install Infracost
-      inputs:
-        apiKey: '$(INFRACOST_API_KEY)'
-        version: '0.10.x'
-        currency: 'INR'
-
-
 # =========================================================
 # TERRAFORM VALIDATE
 # =========================================================
@@ -127,7 +99,6 @@ stages:
   dependsOn:
     - Tfsec
     - Tflint
-    - Infracost
   condition: and(succeeded(), ${{ parameters.runTerraformvalidate }})
 
   jobs:
