@@ -6,6 +6,8 @@ trigger:
   paths:
     include:
       - environment/dev/**
+      - environment/qa/**
+      - environment/prod/**
 
 pool: agentpool12
 
@@ -139,11 +141,11 @@ stages:
       inputs:
         provider: azurerm
         command: init
-        backendServiceArm: newadosvc
+        backendServiceArm: servicesvc
         workingDirectory: '$(Build.SourcesDirectory)/environment/dev'
-        backendAzureRmResourceGroupName: 'RG-Backend'
-        backendAzureRmStorageAccountName: 'backendstoragevik'
-        backendAzureRmContainerName: 'backendcontainer'
+        backendAzureRmResourceGroupName: 'rg-storage-demo'
+        backendAzureRmStorageAccountName: 'demoblobstore2026'
+        backendAzureRmContainerName: 'my-files'
         backendAzureRmKey: 'modules.tfstate'
 
     - task: TerraformTask@5
@@ -174,11 +176,11 @@ stages:
       inputs:
         provider: azurerm
         command: init
-        backendServiceArm: newadosvc
+        backendServiceArm: servicesvc
         workingDirectory: '$(Build.SourcesDirectory)/environment/dev'
-        backendAzureRmResourceGroupName: 'RG-Backend'
-        backendAzureRmStorageAccountName: 'backendstoragevik'
-        backendAzureRmContainerName: 'backendcontainer'
+        backendAzureRmResourceGroupName: 'rg-storage-demo'
+        backendAzureRmStorageAccountName: 'demoblobstore2026'
+        backendAzureRmContainerName: 'my-files'
         backendAzureRmKey: 'modules.tfstate'
 
     - task: TerraformTask@5
@@ -186,7 +188,7 @@ stages:
       inputs:
         provider: azurerm
         command: plan
-        environmentServiceNameAzureRM: newadosvc
+        environmentServiceNameAzureRM: servicesvc
         workingDirectory: '$(Build.SourcesDirectory)/environment/dev'
 
 
@@ -234,11 +236,11 @@ stages:
       inputs:
         provider: azurerm
         command: init
-        backendServiceArm: newadosvc
+        backendServiceArm: servicesvc
         workingDirectory: '$(Build.SourcesDirectory)/environment/dev'
-        backendAzureRmResourceGroupName: 'RG-Backend'
-        backendAzureRmStorageAccountName: 'backendstoragevik'
-        backendAzureRmContainerName: 'backendcontainer'
+        backendAzureRmResourceGroupName: 'rg-storage-demo'
+        backendAzureRmStorageAccountName: 'demoblobstore2026'
+        backendAzureRmContainerName: 'my-files'
         backendAzureRmKey: 'modules.tfstate'
 
     - task: TerraformTask@5
@@ -246,6 +248,6 @@ stages:
       inputs:
         provider: azurerm
         command: apply
-        environmentServiceNameAzureRM: newadosvc
+        environmentServiceNameAzureRM: servicesvc
         workingDirectory: '$(Build.SourcesDirectory)/environment/dev'
         commandOptions: '-auto-approve'
